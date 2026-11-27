@@ -1,0 +1,28 @@
+{
+  "name": "blyx-device-pairing",
+  "displayName": "Device Pairing for Blyx",
+  "publisher": "RahulChaube",
+  "version": "0.1.1",
+  "description": "Match a nonsecret device discovery ID across discovery, user selection and connection callbacks.",
+  "license": "MIT",
+  "engines": {
+    "vscode": "^1.85.0"
+  },
+  "categories": [
+    "Snippets"
+  ],
+  "icon": "icon.png",
+  "homepage": "https://nest.blyx-lang.space/packages/device_pairing.html",
+  "repository": {
+    "type": "git",
+    "url": "https://github.com/Rahulchaube1/blyx-device-pairing.git"
+  },
+  "contributes": {
+    "snippets": [
+      {
+        "language": "blyx",
+        "path": "./snippets.json"
+      }
+    ]
+  }
+}

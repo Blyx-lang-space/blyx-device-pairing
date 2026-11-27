@@ -1,0 +1,38 @@
+use std::cli;
+use vendor::device_pairing::device_pairing;
+
+fn main() {
+    let mut state = device_pairing_start();
+    state = device_pairing_step(state, "discover", 7.0);
+    println!(device_pairing_command(state));
+    state = device_pairing_step(state, "select", 8.0);
+    println!(device_pairing_command(state));
+    state = device_pairing_step(state, "select", 7.0);
+    println!(device_pairing_command(state));
+    state = device_pairing_step(state, "timeout", 0.0);
+    println!(device_pairing_command(state));
+    state = device_pairing_step(state, "select", 7.0);
+    println!(device_pairing_command(state));
+    state = device_pairing_step(state, "connected", 7.0);
+    println!(device_pairing_command(state));
+    println!(len(device_pairing_step([], "bad", 0.0)));
+    println!(device_pairing_command(device_pairing_step(device_pairing_start(), "unrecognized", 0.0)));
+    println!(len(device_pairing_replay(args_new(), [1])));
+    let mut events = args_new();
+    events = args_push(events, "discover");
+    events = args_push(events, "select");
+    events = args_push(events, "timeout");
+    events = args_push(events, "select");
+    events = args_push(events, "connected");
+    println!(device_pairing_command(device_pairing_replay(events, [7, 7, 0, 7, 7])));
+    let branch_0 = device_pairing_step([0, 0, 0], "discover", 1.0);
+    println!(at(branch_0, 0) == 1.0 && at(branch_0, 1) == 1.0 && device_pairing_command(branch_0) == "display_device");
+    let branch_1 = device_pairing_step([1, 0, 0], "select", 0.0);
+    println!(at(branch_1, 0) == 2.0 && at(branch_1, 1) == 0.0 && device_pairing_command(branch_1) == "request_connection");
+    let branch_2 = device_pairing_step([2, 0, 0], "connected", 0.0);
+    println!(at(branch_2, 0) == 3.0 && at(branch_2, 1) == 0.0 && device_pairing_command(branch_2) == "enable_device");
+    let branch_3 = device_pairing_step([2, 0, 0], "timeout", 0.0);
+    println!(at(branch_3, 0) == 1.0 && at(branch_3, 1) == 0.0 && device_pairing_command(branch_3) == "offer_retry");
+    let branch_4 = device_pairing_step([3, 0, 0], "disconnect", 0.0);
+    println!(at(branch_4, 0) == 0.0 && at(branch_4, 1) == 0.0 && device_pairing_command(branch_4) == "remove_device");
+}

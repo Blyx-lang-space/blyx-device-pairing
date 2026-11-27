@@ -1,0 +1,66 @@
+// Match a nonsecret device discovery ID across discovery, user selection and connection callbacks.
+use std::cli;
+
+pub fn device_pairing_start() -> vector { [0, 0, 0] }
+
+pub fn device_pairing_step(snapshot: vector, event: str, value: f64) -> vector {
+    if len(snapshot) != 3 { return []; }
+    let phase = at(snapshot, 0);
+    let saved = at(snapshot, 1);
+    let previous = at(snapshot, 2);
+    if !(phase >= 0.0 && phase < 4.0 && phase % 1.0 == 0.0 && previous >= 0.0 && previous < 6.0 && previous % 1.0 == 0.0 && saved >= 0.0 && saved <= 9007199254740991.0 && saved % 1.0 == 0.0) { return []; }
+    if !(value >= 0.0 && value <= 1000000000.0 && value % 1.0 == 0.0) { return [phase, saved, 0]; }
+    // idle
+    if phase == 0.0 {
+        if event == "discover" && value>0.0 {
+            return [1, value, 1]; // display_device
+        }
+    }
+    // found
+    if phase == 1.0 {
+        if event == "select" && value==saved {
+            return [2, saved, 2]; // request_connection
+        }
+    }
+    // connecting
+    if phase == 2.0 {
+        if event == "connected" && value==saved {
+            return [3, saved, 3]; // enable_device
+        }
+        if event == "timeout" {
+            return [1, saved, 4]; // offer_retry
+        }
+    }
+    // paired
+    if phase == 3.0 {
+        if event == "disconnect" && value==saved {
+            return [0, 0.0, 5]; // remove_device
+        }
+    }
+    [phase, saved, 0]
+}
+
+pub fn device_pairing_command(snapshot: vector) -> str {
+    if len(snapshot) != 3 { return "invalid"; }
+    let action = at(snapshot, 2);
+    if action == 0.0 { return "reject"; }
+    if action == 1.0 { return "display_device"; }
+    if action == 2.0 { return "request_connection"; }
+    if action == 3.0 { return "enable_device"; }
+    if action == 4.0 { return "offer_retry"; }
+    if action == 5.0 { return "remove_device"; }
+    "invalid"
+}
+
+// Stop at the first rejected event. No host effects run during replay.
+pub fn device_pairing_replay(events: arglist, values: vector) -> vector {
+    if args_len(events) != len(values) { return []; }
+    let mut state = device_pairing_start();
+    let mut i = 0;
+    while i < len(values) {
+        state = device_pairing_step(state, args_at(events, i), at(values, i));
+        if at(state, 2) == 0.0 { return []; }
+        i += 1;
+    }
+    state
+}
