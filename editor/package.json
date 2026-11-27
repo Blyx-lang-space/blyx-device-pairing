@@ -2,7 +2,7 @@
   "name": "blyx-device-pairing",
   "displayName": "Device Pairing for Blyx",
   "publisher": "RahulChaube",
-  "version": "0.1.1",
+  "version": "0.1.2",
   "description": "Match a nonsecret device discovery ID across discovery, user selection and connection callbacks.",
   "license": "MIT",
   "engines": {

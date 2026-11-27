@@ -2,7 +2,9 @@
 
 Match a nonsecret device discovery ID across discovery, user selection and connection callbacks.
 
-Interactive software, games and device clients · framework · 0.1.1
+Interactive software, games and device clients · framework · 0.1.2
+
+Framework bird: Bateleur eagle.
 
 ## Drive the workflow
 
@@ -31,10 +33,10 @@ blyxc native-run main.blyx -- discover 7 select 7 timeout 0 select 7 connected 7
 ## Try the published project
 
 ```sh
-nest demo device_pairing@0.1.1
+nest demo device_pairing@0.1.2
 blyxc native-run device_pairing-demo/main.blyx
 ```
 
-Install with `nest add device_pairing@0.1.1` and import `vendor::device_pairing::device_pairing`.
+Install with `nest add device_pairing@0.1.2` and import `vendor::device_pairing::device_pairing`.
 
 Maintained by Rahul Chaube. [Blyx](https://www.blyx-lang.space) · [GitHub](https://github.com/Rahulchaube1) · [LinkedIn](https://www.linkedin.com/in/rahulchaube1) · [Sponsor](https://github.com/sponsors/Rahulchaube1)
