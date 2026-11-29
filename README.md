@@ -8,6 +8,9 @@ Interactive software, games and device clients · framework · 0.1.2
 
 Framework bird: Bateleur eagle.
 
+<!-- blyx-repository-traffic -->
+[![GitHub views, clones, stars and forks for blyx-device-pairing](https://raw.githubusercontent.com/Rahulchaube1/blyxxxx/refs/heads/codex/github-traffic/cards/blyx-device-pairing.svg)](https://github.com/Rahulchaube1/blyxxxx/blob/codex/github-traffic/README.md#blyx-device-pairing)
+
 ## Drive the workflow
 
 Start with `device_pairing_start()`. For each event call `device_pairing_step(snapshot, event, value)`, persist the returned snapshot, and dispatch `device_pairing_command(snapshot)` to your application’s adapter. The host owns I/O, event ordering, duplicate detection and durable command delivery. A matching event produces one command. Rejected events retain the phase and saved quantity. An invalid snapshot yields an empty vector.
