@@ -1,0 +1,60 @@
+// Return zero on success or the one-based number of the first failed installation check.
+use std::cli;
+use device_pairing;
+
+pub fn device_pairing_verify_install() -> i64 {
+    let mut state = device_pairing_start();
+    state = device_pairing_step(state, "discover", 7.0);
+    if (device_pairing_command(state)) != "display_device" { return 1; }
+    state = device_pairing_step(state, "select", 8.0);
+    if (device_pairing_command(state)) != "reject" { return 2; }
+    state = device_pairing_step(state, "select", 7.0);
+    if (device_pairing_command(state)) != "request_connection" { return 3; }
+    state = device_pairing_step(state, "timeout", 0.0);
+    if (device_pairing_command(state)) != "offer_retry" { return 4; }
+    state = device_pairing_step(state, "select", 7.0);
+    if (device_pairing_command(state)) != "request_connection" { return 5; }
+    state = device_pairing_step(state, "connected", 7.0);
+    if (device_pairing_command(state)) != "enable_device" { return 6; }
+    if (len(device_pairing_step([], "bad", 0.0))) != 0 { return 7; }
+    if (device_pairing_command(device_pairing_step(device_pairing_start(), "unrecognized", 0.0))) != "reject" { return 8; }
+    if (len(device_pairing_replay(args_new(), [1]))) != 0 { return 9; }
+    let mut events = args_new();
+    events = args_push(events, "discover");
+    events = args_push(events, "select");
+    events = args_push(events, "timeout");
+    events = args_push(events, "select");
+    events = args_push(events, "connected");
+    if (device_pairing_command(device_pairing_replay(events, [7, 7, 0, 7, 7]))) != "enable_device" { return 10; }
+    let branch_0 = device_pairing_step([0, 0, 0], "discover", 1.0);
+    if (at(branch_0, 0) == 1.0 && at(branch_0, 1) == 1.0 && device_pairing_command(branch_0) == "display_device") != true { return 11; }
+    let branch_1 = device_pairing_step([1, 0, 0], "select", 0.0);
+    if (at(branch_1, 0) == 2.0 && at(branch_1, 1) == 0.0 && device_pairing_command(branch_1) == "request_connection") != true { return 12; }
+    let branch_2 = device_pairing_step([2, 0, 0], "connected", 0.0);
+    if (at(branch_2, 0) == 3.0 && at(branch_2, 1) == 0.0 && device_pairing_command(branch_2) == "enable_device") != true { return 13; }
+    let branch_3 = device_pairing_step([2, 0, 0], "timeout", 0.0);
+    if (at(branch_3, 0) == 1.0 && at(branch_3, 1) == 0.0 && device_pairing_command(branch_3) == "offer_retry") != true { return 14; }
+    let branch_4 = device_pairing_step([3, 0, 0], "disconnect", 0.0);
+    if (at(branch_4, 0) == 0.0 && at(branch_4, 1) == 0.0 && device_pairing_command(branch_4) == "remove_device") != true { return 15; }
+    0
+}
+
+// Describe a failing installation check without writing to standard output.
+pub fn device_pairing_check_name(code: i64) -> str {
+    if code == 1 { return "discover 7.0: display_device"; }
+    if code == 2 { return "select 8.0: reject"; }
+    if code == 3 { return "select 7.0: request_connection"; }
+    if code == 4 { return "timeout 0.0: offer_retry"; }
+    if code == 5 { return "select 7.0: request_connection"; }
+    if code == 6 { return "connected 7.0: enable_device"; }
+    if code == 7 { return "len(device_pairing_step([], \"bad\", 0.0))"; }
+    if code == 8 { return "device_pairing_command(device_pairing_step(device_pairing_start(), \"unrecognized\", 0.0))"; }
+    if code == 9 { return "len(device_pairing_replay(args_new(), [1]))"; }
+    if code == 10 { return "device_pairing_command(device_pairing_replay(events, [7, 7, 0, 7, 7]))"; }
+    if code == 11 { return "at(branch_0, 0) == 1.0 && at(branch_0, 1) == 1.0 && device_pairing_command(branch_0) == \"display_device\""; }
+    if code == 12 { return "at(branch_1, 0) == 2.0 && at(branch_1, 1) == 0.0 && device_pairing_command(branch_1) == \"request_connection\""; }
+    if code == 13 { return "at(branch_2, 0) == 3.0 && at(branch_2, 1) == 0.0 && device_pairing_command(branch_2) == \"enable_device\""; }
+    if code == 14 { return "at(branch_3, 0) == 1.0 && at(branch_3, 1) == 0.0 && device_pairing_command(branch_3) == \"offer_retry\""; }
+    if code == 15 { return "at(branch_4, 0) == 0.0 && at(branch_4, 1) == 0.0 && device_pairing_command(branch_4) == \"remove_device\""; }
+    ""
+}
